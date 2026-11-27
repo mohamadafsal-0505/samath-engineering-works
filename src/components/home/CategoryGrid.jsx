@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStore } from '../../context/StoreContext';
 import { Cog, Flower2, Package, Scissors, Wrench } from 'lucide-react';
+import { getCategoryImageFallback } from '../../utils/catalogImages';
 
 export default function CategoryGrid() {
   const { categories, selectedCategory, setSelectedCategory } = useStore();
@@ -57,6 +58,11 @@ export default function CategoryGrid() {
                       alt={cat.name}
                       className="w-full h-full object-contain filter group-hover:brightness-110 transition-all duration-300"
                       loading="lazy"
+                      onError={(event) => {
+                        if (event.currentTarget.dataset.fallbackApplied) return;
+                        event.currentTarget.dataset.fallbackApplied = 'true';
+                        event.currentTarget.src = getCategoryImageFallback(cat);
+                      }}
                     />
                   ) : (
                     <div className="flex items-center justify-center w-full h-full text-[#F5B942]">

@@ -2,6 +2,7 @@ import React from 'react';
 import { X, MessageCircle, Phone, CheckCircle2, Tag, Shield } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { getProductEnquiryLink, openWhatsApp, DISPLAY_PHONE } from '../../utils/whatsapp';
+import { getProductImageFallback } from '../../utils/catalogImages';
 
 export default function ProductDetailModal() {
   const { activeProductModal, setActiveProductModal } = useStore();
@@ -38,6 +39,11 @@ export default function ProductDetailModal() {
                 src={product.image || product.image_url || '/reference-full.jpg'}
                 alt={product.name}
                 className="w-full h-full object-contain filter drop-shadow-2xl"
+                onError={(event) => {
+                  if (event.currentTarget.dataset.fallbackApplied) return;
+                  event.currentTarget.dataset.fallbackApplied = 'true';
+                  event.currentTarget.src = getProductImageFallback(product);
+                }}
               />
             </div>
 

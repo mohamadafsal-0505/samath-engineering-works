@@ -2,6 +2,7 @@ import React from 'react';
 import { MessageCircle, Eye, Tag } from 'lucide-react';
 import { getProductEnquiryLink, openWhatsApp } from '../../utils/whatsapp';
 import { useStore } from '../../context/StoreContext';
+import { getProductImageFallback } from '../../utils/catalogImages';
 
 export default function ProductCard({ product }) {
   const { setActiveProductModal } = useStore();
@@ -19,6 +20,11 @@ export default function ProductCard({ product }) {
             alt={product.name}
             className="w-full h-full object-contain filter group-hover:brightness-110 transition-transform duration-500"
             loading="lazy"
+            onError={(event) => {
+              if (event.currentTarget.dataset.fallbackApplied) return;
+              event.currentTarget.dataset.fallbackApplied = 'true';
+              event.currentTarget.src = getProductImageFallback(product);
+            }}
           />
 
           {/* Category Pill Tag */}
