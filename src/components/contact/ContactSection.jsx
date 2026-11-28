@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, MapPin, MessageCircle, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { Phone, MapPin, MessageCircle, Mail, Clock, Send, CheckCircle2, Facebook, Instagram } from 'lucide-react';
 import { DISPLAY_PHONE, WHATSAPP_NUMBER, BUSINESS_NAME, BUSINESS_LOCATION, openWhatsApp, getWhatsAppLink } from '../../utils/whatsapp';
 import { useStore } from '../../context/StoreContext';
 
@@ -138,6 +138,35 @@ Message: ${formData.message || 'I would like to enquire about your repair servic
                 <p className="text-xs text-zinc-400 mt-0.5">
                   Sunday: 9:30 AM – 2:00 PM (Quick Sharpening Service)
                 </p>
+              </div>
+            </div>
+
+            {/* Card 4: Social Media */}
+            <div className="bg-[#121214] border border-[#F5B942]/30 rounded-2xl p-5 shadow-lg">
+              <h4 className="text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-3">
+                Follow Us on Social Media
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href="https://www.facebook.com/share/1JycfWwmk7/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center space-x-2 rounded-lg border border-[#1877F2]/50 bg-[#1877F2]/10 px-3 py-2.5 text-xs font-semibold text-white hover:bg-[#1877F2] transition-colors"
+                  aria-label="Visit SAMATH on Facebook"
+                >
+                  <Facebook className="w-4 h-4" />
+                  <span>Facebook</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/samathsaloncosmetics/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center space-x-2 rounded-lg border border-pink-500/50 bg-pink-500/10 px-3 py-2.5 text-xs font-semibold text-white hover:bg-pink-600 transition-colors"
+                  aria-label="Visit SAMATH on Instagram"
+                >
+                  <Instagram className="w-4 h-4" />
+                  <span>Instagram</span>
+                </a>
               </div>
             </div>
 

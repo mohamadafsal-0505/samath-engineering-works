@@ -1,5 +1,5 @@
 import React from 'react';
-import { Youtube, Facebook, Instagram, Phone, MapPin, MessageCircle, Heart } from 'lucide-react';
+import { Facebook, Instagram, Phone, MapPin, MessageCircle, Heart } from 'lucide-react';
 import { DISPLAY_PHONE, BUSINESS_NAME, BUSINESS_LOCATION, openWhatsApp, getWhatsAppLink } from '../../utils/whatsapp';
 import { useStore } from '../../context/StoreContext';
 
@@ -151,19 +151,9 @@ export default function Footer() {
             <span className="text-zinc-400 text-[11px] font-medium">Follow Us:</span>
             
             <a
-              href="https://youtube.com"
+              href="https://www.facebook.com/share/1JycfWwmk7/"
               target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#F5B942] transition-colors"
-              aria-label="YouTube"
-            >
-              <Youtube className="w-4 h-4" />
-            </a>
-
-            <a
-              href="https://facebook.com"
-              target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-[#F5B942] transition-colors"
               aria-label="Facebook"
             >
@@ -171,9 +161,9 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/samathsaloncosmetics/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-[#F5B942] transition-colors"
               aria-label="Instagram"
             >
