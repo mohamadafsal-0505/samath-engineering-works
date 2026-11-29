@@ -7,6 +7,7 @@ import {
   Wrench,
   Inbox,
   Settings,
+  Image,
   LogOut,
   Plus,
   Trash2,
@@ -34,6 +35,7 @@ export default function AdminDashboard() {
     products,
     categories,
     services,
+    banners,
     enquiries,
     siteSettings,
     addProduct,
@@ -46,6 +48,7 @@ export default function AdminDashboard() {
     addService,
     updateService,
     deleteService,
+    updateBannerImage,
     updateEnquiryStatus,
     deleteEnquiry,
     setSiteSettings,
@@ -89,6 +92,8 @@ export default function AdminDashboard() {
     image: '',
     icon_name: 'Wrench',
   });
+  const [savingBannerId, setSavingBannerId] = useState(null);
+  const [bannerSaveError, setBannerSaveError] = useState('');
 
   if (!isAdminDashboardOpen) return null;
 
@@ -148,6 +153,19 @@ export default function AdminDashboard() {
       setProductSaveError(error?.message || 'Could not save the product. Check the browser console for details.');
     } finally {
       setIsSavingProduct(false);
+    }
+  };
+
+  const handleBannerImageUpload = async (banner, file) => {
+    if (!file) return;
+    setBannerSaveError('');
+    setSavingBannerId(banner.id);
+    try {
+      await updateBannerImage(banner.id, file);
+    } catch (error) {
+      setBannerSaveError(`Could not update "${banner.title}": ${error?.message || 'Please try again.'}`);
+    } finally {
+      setSavingBannerId(null);
     }
   };
 
@@ -317,6 +335,25 @@ export default function AdminDashboard() {
             >
               <Wrench className="w-4 h-4" />
               <span>Services</span>
+            </button>
+
+            <button
+              onClick={() => setActiveAdminTab('showcase')}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                activeAdminTab === 'showcase'
+                  ? 'bg-gold-gradient text-black shadow-gold-glow-sm'
+                  : 'text-zinc-300 hover:bg-zinc-800/60 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center space-x-3">
+                <Image className="w-4 h-4" />
+                <span>Showcase</span>
+              </div>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full ${
+                activeAdminTab === 'showcase' ? 'bg-black/20 text-black font-bold' : 'bg-zinc-800 text-zinc-400'
+              }`}>
+                {banners.length}
+              </span>
             </button>
 
             <button
@@ -747,7 +784,73 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* TAB 5: ENQUIRIES */}
+          {/* TAB 5: SHOWCASE */}
+          {activeAdminTab === 'showcase' && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-lg font-bold text-white">Homepage Showcase Images</h2>
+                <p className="text-xs text-zinc-400">
+                  Upload a new image to replace the image on each carousel slide.
+                </p>
+              </div>
+
+              {!isSupabaseConfigured && (
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+                  Connect Supabase to upload showcase images. Uploads are stored in the public media bucket.
+                </div>
+              )}
+              {bannerSaveError && (
+                <div role="alert" className="rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-xs text-red-200">
+                  {bannerSaveError}
+                </div>
+              )}
+
+              {banners.length === 0 ? (
+                <div className="rounded-xl bg-[#121214] p-6 text-center text-xs text-zinc-500">
+                  No showcase slides are available to update.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                  {banners.map((banner) => (
+                    <div key={banner.id} className="overflow-hidden rounded-2xl border border-[#222226] bg-[#121214]">
+                      <img
+                        src={banner.image || banner.image_url || '/reference-full.jpg'}
+                        alt={banner.title}
+                        className="aspect-[16/9] w-full bg-black object-cover"
+                      />
+                      <div className="space-y-3 p-4">
+                        <div>
+                          <h3 className="text-sm font-bold text-white">{banner.title}</h3>
+                          <p className="mt-1 text-xs text-zinc-400">{banner.subtitle}</p>
+                        </div>
+                        <label className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
+                          !isSupabaseConfigured || savingBannerId !== null
+                            ? 'cursor-not-allowed bg-zinc-800 text-zinc-500'
+                            : 'bg-gold-gradient text-black hover:brightness-105'
+                        }`}>
+                          <Image className="h-4 w-4" />
+                          <span>{savingBannerId === banner.id ? 'Uploading image...' : 'Choose replacement image'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="sr-only"
+                            disabled={!isSupabaseConfigured || savingBannerId !== null}
+                            onChange={(event) => {
+                              const file = event.target.files?.[0];
+                              handleBannerImageUpload(banner, file);
+                              event.target.value = '';
+                            }}
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 6: ENQUIRIES */}
           {activeAdminTab === 'enquiries' && (
             <div className="space-y-4">
               <div>
@@ -804,7 +907,7 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* TAB 6: SETTINGS */}
+          {/* TAB 7: SETTINGS */}
           {activeAdminTab === 'settings' && (
             <div className="max-w-2xl bg-[#121214] border border-[#222226] rounded-2xl p-6 space-y-4">
               <h2 className="text-base font-bold text-white mb-2">Store &amp; Contact Settings</h2>

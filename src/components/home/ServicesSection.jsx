@@ -56,7 +56,7 @@ export default function ServicesSection() {
                   ) : (
                     <>
                       <img
-                        src={srv.image || '/reference-full.jpg'}
+                        src={srv.image || '/sharpening_scissors_2.jpg'}
                         alt={srv.title}
                         className="w-full h-full object-cover transition-transform duration-500"
                         loading="lazy"

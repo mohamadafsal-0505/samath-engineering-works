@@ -22,7 +22,7 @@ const normalizeBanner = (banner) => {
     return {
       ...banner,
       title: INITIAL_BANNERS[1].title,
-      image: INITIAL_BANNERS[1].image,
+      image: banner.image || banner.image_url || INITIAL_BANNERS[1].image,
     };
   }
 
@@ -36,7 +36,7 @@ const normalizeBanner = (banner) => {
       title: INITIAL_BANNERS[2].title,
       subtitle: INITIAL_BANNERS[2].subtitle,
       tagline: INITIAL_BANNERS[2].tagline,
-      image: INITIAL_BANNERS[2].image,
+      image: banner.image || banner.image_url || INITIAL_BANNERS[2].image,
       primary_btn_text: INITIAL_BANNERS[2].primary_btn_text,
       primary_btn_link: INITIAL_BANNERS[2].primary_btn_link,
       secondary_btn_text: INITIAL_BANNERS[2].secondary_btn_text,
@@ -47,9 +47,9 @@ const normalizeBanner = (banner) => {
   return banner;
 };
 
-const uploadProductImage = async (file) => {
+const uploadMediaImage = async (file, folder, imageType) => {
   if (!isSupabaseConfigured || !supabase) {
-    throw new Error('Configure Supabase before uploading product images.');
+    throw new Error(`Configure Supabase before uploading ${imageType} images.`);
   }
   if (!file.type?.startsWith('image/')) {
     throw new Error('Please choose a valid image file.');
@@ -59,7 +59,7 @@ const uploadProductImage = async (file) => {
   const uniqueId = typeof crypto !== 'undefined' && crypto.randomUUID
     ? crypto.randomUUID()
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const filePath = `products/${uniqueId}-${safeFileName}`;
+  const filePath = `${folder}/${uniqueId}-${safeFileName}`;
   const { data, error } = await supabase.storage
     .from('media')
     .upload(filePath, file, {
@@ -74,12 +74,15 @@ const uploadProductImage = async (file) => {
   return { path: data.path, url: publicUrlData.publicUrl };
 };
 
-const removeUploadedProductImage = async (path) => {
+const uploadProductImage = (file) => uploadMediaImage(file, 'products', 'product');
+const uploadBannerImage = (file) => uploadMediaImage(file, 'banners', 'showcase');
+
+const removeUnlinkedImage = async (path) => {
   try {
     const { error } = await supabase.storage.from('media').remove([path]);
-    if (error) console.error('Could not remove an unlinked product image:', error);
+    if (error) console.error('Could not remove an unlinked image:', error);
   } catch (error) {
-    console.error('Could not remove an unlinked product image:', error);
+    console.error('Could not remove an unlinked image:', error);
   }
 };
 
@@ -279,7 +282,7 @@ export const StoreProvider = ({ children }) => {
         setProducts((prev) => [savedProduct, ...prev]);
         return savedProduct;
       } catch (err) {
-        if (uploadedImagePath) await removeUploadedProductImage(uploadedImagePath);
+        if (uploadedImagePath) await removeUnlinkedImage(uploadedImagePath);
         console.error('Supabase product add failed:', err);
         throw err;
       }
@@ -326,7 +329,7 @@ export const StoreProvider = ({ children }) => {
         setProducts((prev) => prev.map((p) => (p.id === id ? savedProduct : p)));
         return savedProduct;
       } catch (err) {
-        if (uploadedImagePath) await removeUploadedProductImage(uploadedImagePath);
+        if (uploadedImagePath) await removeUnlinkedImage(uploadedImagePath);
         console.error('Supabase product update failed:', err);
         throw err;
       }
@@ -485,6 +488,49 @@ export const StoreProvider = ({ children }) => {
     });
   };
 
+  // Hero showcase banners
+  const updateBannerImage = async (id, file) => {
+    const banner = banners.find((item) => item.id === id);
+    if (!banner) throw new Error('The selected showcase banner could not be found.');
+
+    const uploadedImage = await uploadBannerImage(file);
+    try {
+      let savedBanners;
+      const isDatabaseId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+
+      if (isDatabaseId) {
+        const { data, error } = await supabase
+          .from('banners')
+          .update({ image_url: uploadedImage.url })
+          .eq('id', id)
+          .select()
+          .single();
+        if (error) throw error;
+        savedBanners = banners.map((item) => (
+          item.id === id ? normalizeBanner({ ...data, image: data.image_url }) : item
+        ));
+      } else {
+        const bannerRows = banners.map((item) => {
+          const { id: bannerId, image, ...row } = item;
+          return {
+            ...row,
+            image_url: bannerId === id ? uploadedImage.url : item.image_url || image,
+          };
+        });
+        const { data, error } = await supabase.from('banners').insert(bannerRows).select();
+        if (error) throw error;
+        savedBanners = data.map((item) => normalizeBanner({ ...item, image: item.image_url }));
+      }
+
+      setBanners(savedBanners);
+      return savedBanners.find((item) => item.image === uploadedImage.url);
+    } catch (error) {
+      await removeUnlinkedImage(uploadedImage.path);
+      console.error('Supabase showcase image update failed:', error);
+      throw error;
+    }
+  };
+
   // Customer Enquiries
   const submitEnquiry = async (enquiryData) => {
     const newEnq = {
@@ -581,6 +627,7 @@ export const StoreProvider = ({ children }) => {
         addService,
         updateService,
         deleteService,
+        updateBannerImage,
         submitEnquiry,
         updateEnquiryStatus,
         deleteEnquiry,

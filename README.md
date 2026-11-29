@@ -132,6 +132,7 @@ These credentials work only when Supabase is not configured (local demo mode):
 - **Product Management:** Add new items, edit specifications, toggle public visibility (`Active` / `Hidden`), and delete products. Product images can be provided by URL or uploaded to the public Supabase `media` bucket.
 - **Category Management:** Manage the 8 visual category cards.
 - **Service Management:** Update scissor sharpening, mixer grinder repair, and gas stove descriptions.
+- **Homepage Showcase:** Replace the images used by the hero carousel. Uploads require Supabase to be configured and are stored in its public `media` bucket.
 - **Enquiry Management:** Review customer enquiries and launch direct WhatsApp replies.
 - **Site Settings:** Modify business phone, workshop address, and brand tagline.
 
