@@ -92,3 +92,35 @@
 .animate-gold-pulse {
   animation: goldPulse 3s infinite ease-in-out;
 }
+
+@keyframes productMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.product-marquee {
+  animation: productMarquee 10s linear infinite;
+}
+
+.product-marquee__group {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  min-width: 100vw;
+  padding: 0 0.75rem;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-marquee {
+    width: 100%;
+    justify-content: center;
+    animation: none;
+  }
+
+  .product-marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}

@@ -1,23 +1,40 @@
 import React from 'react';
 import { useStore } from '../../context/StoreContext';
-import { MessageCircle, ShieldCheck, Wrench, Scissors, Flame } from 'lucide-react';
-import { getServiceEnquiryLink, openWhatsApp } from '../../utils/whatsapp';
+import { Wrench, Scissors } from 'lucide-react';
 
 export default function ServicesSection() {
   const { services } = useStore();
 
-  const getServiceIcon = (iconName) => {
-    switch (iconName) {
-      case 'Scissors':
-        return <Scissors className="w-5 h-5 text-[#F5B942]" />;
-      case 'Wrench':
-        return <Wrench className="w-5 h-5 text-[#F5B942]" />;
-      case 'Flame':
-        return <Flame className="w-5 h-5 text-[#F5B942]" />;
-      default:
-        return <ShieldCheck className="w-5 h-5 text-[#F5B942]" />;
-    }
-  };
+  const sharpening = services.find((service) => (
+    service.slug === 'scissor-sharpening' || service.id === 'srv-1'
+  ));
+  const mixerRepair = services.find((service) => (
+    service.slug === 'mixer-grinder-repair' || service.id === 'srv-2'
+  ));
+  const gasRepair = services.find((service) => (
+    service.slug === 'gas-stove-repair' || service.id === 'srv-3'
+  ));
+
+  const serviceCards = [
+    {
+      id: 'scissor-sharpening',
+      title: sharpening?.title || 'Scissor Sharpening',
+      description: sharpening?.short_description || 'Precision sharpening and maintenance for salon, tailoring, and other scissors.',
+      image: '/sharpening_scissors_2.jpg',
+      icon: <Scissors className="w-5 h-5 text-[#F5B942]" />,
+      imageAlt: 'Scissor sharpening service',
+    },
+    {
+      id: 'repair-services',
+      title: 'Mixie, Gas Stove & Grinder Repair',
+      description: [mixerRepair?.short_description, gasRepair?.short_description]
+        .filter(Boolean)
+        .join(' '),
+      image: mixerRepair?.image || gasRepair?.image || '/catalog/repair-service.png',
+      icon: <Wrench className="w-5 h-5 text-[#F5B942]" />,
+      imageAlt: 'Mixie, gas stove, and grinder repair service',
+    },
+  ];
 
   return (
     <section id="services" className="py-14 bg-[#080808] border-b border-[#1c1c20]">
@@ -34,63 +51,33 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* 4 Service Cards matching screenshot */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {services.map((srv) => (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+          {serviceCards.map((service) => (
             <div
-              key={srv.id}
-              className="group bg-[#121214] border border-[#F5B942]/30 hover:border-[#F5B942] rounded-xl overflow-hidden transition-all duration-300 hover:shadow-gold-glow flex flex-col justify-between"
+              key={service.id}
+              className="group overflow-hidden rounded-xl border border-[#F5B942]/30 bg-[#121214] transition-all duration-300 hover:border-[#F5B942] hover:shadow-gold-glow"
             >
-              <div>
-                {/* Service Image / Visual */}
-                <div className="relative h-40 sm:h-44 w-full overflow-hidden bg-black/60">
-                  {srv.slug === 'quality-service' ? (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#1c1913] to-[#0e0e10] p-4">
-                      <div className="w-16 h-16 rounded-full bg-amber-500/10 border-2 border-[#F5B942] flex items-center justify-center shadow-gold-glow-sm">
-                        <ShieldCheck className="w-10 h-10 text-[#F5B942] stroke-[1.75]" />
-                      </div>
-                      <span className="mt-3 text-[11px] font-bold tracking-widest text-[#F5B942] uppercase font-mono">
-                        100% Guaranteed Work
-                      </span>
-                    </div>
-                  ) : (
-                    <>
-                      <img
-                        src={srv.image || '/sharpening_scissors_2.jpg'}
-                        alt={srv.title}
-                        className="w-full h-full object-cover transition-transform duration-500"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#121214] via-transparent to-transparent opacity-80" />
-                    </>
-                  )}
-
-                  {/* Icon Badge */}
-                  <div className="absolute top-3 left-3 w-8 h-8 rounded-lg bg-black/70 backdrop-blur-md border border-amber-500/40 flex items-center justify-center">
-                    {getServiceIcon(srv.icon_name)}
-                  </div>
-                </div>
-
-                {/* Service Content */}
-                <div className="p-4 sm:p-5">
-                  <h3 className="text-base sm:text-lg font-bold text-[#F5B942] group-hover:text-[#ffd36d] transition-colors leading-snug">
-                    {srv.title}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                    {srv.short_description}
-                  </p>
+              <div className="relative h-52 w-full overflow-hidden bg-black/60 sm:h-60">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121214] via-transparent to-transparent opacity-80" />
+                <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/40 bg-black/70 backdrop-blur-md">
+                  {service.icon}
                 </div>
               </div>
-
-              {/* Action Button */}
-              <div className="p-4 sm:p-5 pt-0">
-                <button
-                  onClick={() => openWhatsApp(getServiceEnquiryLink(srv.title))}
-                  className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-lg border border-[#F5B942]/40 bg-[#F5B942]/10 hover:bg-[#F5B942] hover:text-black text-[#F5B942] font-semibold text-xs tracking-wide transition-all duration-200"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Enquire on WhatsApp</span>
-                </button>
+              <div className="p-5 sm:p-6">
+                <h3 className="text-lg font-bold leading-snug text-[#F5B942] transition-colors group-hover:text-[#ffd36d] sm:text-xl">
+                  {service.title}
+                </h3>
+                {service.description && (
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                    {service.description}
+                  </p>
+                )}
               </div>
             </div>
           ))}

@@ -36,6 +36,24 @@ export default function App() {
         {/* 6. Why Choose SAMATH ENGINEERING WORKS & WhatsApp QR Banner */}
         <WhyChooseUs />
 
+        <section
+          aria-label="Product photo information"
+          className="overflow-hidden border-y border-[#F5B942]/20 bg-[#121214]"
+        >
+          <div className="product-marquee flex w-max items-center py-3.5 sm:py-4">
+            <div className="product-marquee__group">
+              <p className="whitespace-nowrap text-xs font-semibold tracking-wide text-[#F5B942] sm:text-sm">
+                All THE PRODUCTS ARE PHOTOGRAPHED AT OUR SHOP
+              </p>
+            </div>
+            <div className="product-marquee__group" aria-hidden="true">
+              <p className="whitespace-nowrap text-xs font-semibold tracking-wide text-[#F5B942] sm:text-sm">
+                All THE PRODUCTS ARE PHOTOGRAPHED AT OUT SHOP
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* 7. Full Product Catalogue with Search, Filter, Sort */}
         <ProductGrid />
 
