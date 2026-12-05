@@ -10,10 +10,13 @@ import ContactSection from './components/contact/ContactSection';
 import Footer from './components/common/Footer';
 import WhatsAppButton from './components/common/WhatsAppButton';
 import ProductDetailModal from './components/product/ProductDetailModal';
-import AdminLoginModal from './components/admin/AdminLoginModal';
-import AdminDashboard from './components/admin/AdminDashboard';
+import PrivateAdminPage from './components/admin/PrivateAdminPage';
 
 export default function App() {
+  if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
+    return <PrivateAdminPage />;
+  }
+
   return (
     <div className="min-h-screen bg-[#080808] text-white flex flex-col font-sans selection:bg-[#F5B942] selection:text-black">
       {/* 1. Top Information Bar */}
@@ -69,8 +72,6 @@ export default function App() {
 
       {/* Modals & Overlays */}
       <ProductDetailModal />
-      <AdminLoginModal />
-      <AdminDashboard />
     </div>
   );
 }

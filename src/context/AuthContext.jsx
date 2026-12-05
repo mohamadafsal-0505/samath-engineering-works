@@ -46,17 +46,6 @@ export const AuthProvider = ({ children }) => {
 
       return () => subscription.unsubscribe();
     } else {
-      // Local fallback session
-      const savedAdmin = localStorage.getItem('samath_admin_session');
-      if (savedAdmin) {
-        try {
-          const parsed = JSON.parse(savedAdmin);
-          setUser(parsed);
-          setIsAdmin(true);
-        } catch {
-          localStorage.removeItem('samath_admin_session');
-        }
-      }
       setLoading(false);
     }
   }, []);
@@ -96,21 +85,7 @@ export const AuthProvider = ({ children }) => {
       setIsAdmin(true);
       return data;
     } else {
-      // Local Mock Admin Auth
-      if (email.trim().toLowerCase() === 'admin@samath.com' && password === 'admin123') {
-        const mockUser = {
-          id: 'admin-local-1',
-          email: email.trim(),
-          role: 'admin',
-          full_name: 'SAMATH Administrator',
-        };
-        setUser(mockUser);
-        setIsAdmin(true);
-        localStorage.setItem('samath_admin_session', JSON.stringify(mockUser));
-        return { user: mockUser };
-      } else {
-        throw new Error('Invalid credentials. (Hint for demo: admin@samath.com / admin123)');
-      }
+      throw new Error('Admin sign-in requires Supabase. Configure the Supabase URL and public key first.');
     }
   };
 

@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Phone, MapPin, Lock, ShieldCheck, Languages } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
-import { useStore } from '../../context/StoreContext';
+import { Phone, MapPin, Languages } from 'lucide-react';
 
 export default function TopBar() {
-  const { user, isAdmin } = useAuth();
-  const { setIsAdminLoginOpen, setIsAdminDashboardOpen } = useStore();
   const [language, setLanguage] = useState(() => localStorage.getItem('samath-language') || 'en');
 
   useEffect(() => {
@@ -77,7 +73,7 @@ export default function TopBar() {
           Your Trusted Partner for Professional Tools &amp; Repair Solutions
         </div>
 
-        {/* Rightmost: Language and Admin Access */}
+        {/* Rightmost: Language */}
         <div className="flex items-center space-x-2">
           <div
             className="flex items-center rounded-full border border-[#444444] bg-black/40 p-0.5"
@@ -110,23 +106,6 @@ export default function TopBar() {
             </button>
           </div>
 
-          {isAdmin ? (
-            <button
-              onClick={() => setIsAdminDashboardOpen(true)}
-              className="flex items-center space-x-1.5 px-3 py-1 rounded-md text-xs font-medium bg-[#F5B942]/15 text-[#F5B942] border border-[#F5B942]/40 hover:bg-[#F5B942]/25 transition-all shadow-sm"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Admin Panel</span>
-            </button>
-          ) : (
-            <button
-              onClick={() => setIsAdminLoginOpen(true)}
-              className="flex items-center space-x-1.5 px-3 py-0.5 rounded-full text-[11px] font-medium text-zinc-300 border border-[#444444] hover:border-[#F5B942] hover:text-[#F5B942] transition-all bg-black/40"
-            >
-              <Lock className="w-3 h-3 text-[#F5B942]" />
-              <span>Admin Login</span>
-            </button>
-          )}
         </div>
       </div>
     </div>

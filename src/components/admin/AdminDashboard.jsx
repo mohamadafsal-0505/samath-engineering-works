@@ -25,7 +25,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useStore } from '../../context/StoreContext';
 import { openWhatsApp, getWhatsAppLink } from '../../utils/whatsapp';
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ onClose }) {
   const { user, logout, isSupabaseConfigured } = useAuth();
   const {
     isAdminDashboardOpen,
@@ -177,6 +177,11 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleCloseDashboard = () => {
+    setIsAdminDashboardOpen(false);
+    if (onClose) onClose();
+  };
+
   // Handlers for Categories
   const handleSaveCategory = async (e) => {
     e.preventDefault();
@@ -266,7 +271,7 @@ export default function AdminDashboard() {
             </div>
 
             <button
-              onClick={() => setIsAdminDashboardOpen(false)}
+              onClick={handleCloseDashboard}
               className="md:hidden p-1.5 rounded-lg bg-zinc-800 text-zinc-400"
             >
               <X className="w-5 h-5" />
@@ -429,7 +434,7 @@ export default function AdminDashboard() {
 
           <div className="flex items-center space-x-3">
             <button
-              onClick={() => setIsAdminDashboardOpen(false)}
+              onClick={handleCloseDashboard}
               className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#F5B942]/15 text-[#F5B942] hover:bg-[#F5B942] hover:text-black text-xs font-semibold transition-all border border-[#F5B942]/40"
             >
               <ExternalLink className="w-3.5 h-3.5" />

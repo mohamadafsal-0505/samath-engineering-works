@@ -1,18 +1,23 @@
 import React, { useState } from 'react';
-import { X, Lock, Mail, ShieldAlert, KeyRound, CheckCircle } from 'lucide-react';
+import { X, Lock, Mail, ShieldAlert, KeyRound } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useStore } from '../../context/StoreContext';
 
-export default function AdminLoginModal() {
+export default function AdminLoginModal({ onClose }) {
   const { login, isSupabaseConfigured } = useAuth();
   const { isAdminLoginOpen, setIsAdminLoginOpen, setIsAdminDashboardOpen } = useStore();
 
-  const [email, setEmail] = useState('mohamadafsaljr@gmail.com');
-  const [password, setPassword] = useState('576ba275-cc89-44e3-91bb-bf6e8cc5e437');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   if (!isAdminLoginOpen) return null;
+
+  const handleClose = () => {
+    setIsAdminLoginOpen(false);
+    if (onClose) onClose();
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,7 +61,7 @@ export default function AdminLoginModal() {
           </div>
 
           <button
-            onClick={() => setIsAdminLoginOpen(false)}
+            onClick={handleClose}
             className="w-7 h-7 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
@@ -108,15 +113,8 @@ export default function AdminLoginModal() {
               Supabase authentication is enabled. Use an account created in Supabase Authentication and assigned the <span className="font-mono text-white">admin</span> role in <span className="font-mono text-white">public.profiles</span>.
             </div>
           ) : (
-            <div className="p-3 rounded-xl bg-[#F5B942]/10 border border-[#F5B942]/30 text-zinc-300 text-[11px] space-y-1">
-              <span className="font-bold text-[#F5B942] flex items-center space-x-1">
-                <CheckCircle className="w-3 h-3" />
-                <span>Default Local Demo Credentials:</span>
-              </span>
-              <div className="font-mono text-zinc-300 text-[11px]">
-                Email: <span className="text-white">admin@samath.com</span> <br />
-                Password: <span className="text-white">admin123</span>
-              </div>
+            <div className="p-3 rounded-xl bg-red-950/40 border border-red-500/40 text-red-200 text-[11px]">
+              Admin access is disabled until Supabase is configured.
             </div>
           )}
 
