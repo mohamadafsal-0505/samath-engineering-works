@@ -9,6 +9,14 @@ import { PHOTO_CATALOG_PRODUCTS } from '../data/photoCatalog';
 
 const StoreContext = createContext();
 
+const reportQueryError = (result, resource) => {
+  if (result.status === 'rejected') {
+    console.error(`Supabase ${resource} query was rejected:`, result.reason);
+  } else if (result.value.error) {
+    console.error(`Supabase ${resource} query failed:`, result.value.error);
+  }
+};
+
 const normalizeService = (service) => (
   ['srv-2', 'srv-3'].includes(service.id) ||
   ['mixer-grinder-repair', 'gas-stove-repair'].includes(service.slug)
@@ -129,6 +137,12 @@ export const StoreProvider = ({ children }) => {
           supabase.from('banners').select('*').order('sort_order', { ascending: true }),
           supabase.from('enquiries').select('*').order('created_at', { ascending: false }),
         ]);
+        reportQueryError(catsRes, 'categories');
+        reportQueryError(prodsRes, 'products');
+        reportQueryError(srvsRes, 'services');
+        reportQueryError(bansRes, 'banners');
+        reportQueryError(enqRes, 'enquiries');
+
         const categoryRows = catsRes.status === 'fulfilled' ? catsRes.value.data || [] : [];
         const categoryNames = new Map(categoryRows.map((category) => [category.id, category.name]));
 
@@ -151,8 +165,11 @@ export const StoreProvider = ({ children }) => {
           initLocalProducts();
         }
 
-        if (srvsRes.status === 'fulfilled' && srvsRes.value.data?.length > 0) {
-          setServices(srvsRes.value.data.map(normalizeService));
+        if (srvsRes.status === 'fulfilled' && !srvsRes.value.error) {
+          setServices((srvsRes.value.data || []).map((service) => normalizeService({
+            ...service,
+            image: service.image || service.image_url,
+          })));
         } else {
           initLocalServices();
         }
@@ -458,12 +475,37 @@ export const StoreProvider = ({ children }) => {
 
   // Service Actions
   const addService = async (serviceData) => {
+    const slug = serviceData.slug || serviceData.title
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
     const newService = {
       id: `srv-${Date.now()}`,
       is_active: true,
       sort_order: services.length + 1,
       ...serviceData,
+      slug,
     };
+
+    if (isSupabaseConfigured && supabase) {
+      const { id, image, ...databaseService } = newService;
+      databaseService.image_url = image || null;
+      const { data, error } = await supabase
+        .from('services')
+        .insert([databaseService])
+        .select()
+        .single();
+      if (error) {
+        console.error('Supabase service add failed:', error);
+        throw error;
+      }
+
+      const savedService = normalizeService({ ...data, image: data.image || data.image_url });
+      setServices((prev) => [...prev, savedService]);
+      return savedService;
+    }
+
     setServices((prev) => {
       const updated = [...prev, newService];
       localStorage.setItem('samath_services', JSON.stringify(updated));
@@ -473,6 +515,25 @@ export const StoreProvider = ({ children }) => {
   };
 
   const updateService = async (id, serviceData) => {
+    if (isSupabaseConfigured && supabase) {
+      const { image, ...databaseService } = serviceData;
+      databaseService.image_url = image || null;
+      const { data, error } = await supabase
+        .from('services')
+        .update(databaseService)
+        .eq('id', id)
+        .select()
+        .single();
+      if (error) {
+        console.error('Supabase service update failed:', error);
+        throw error;
+      }
+
+      const savedService = normalizeService({ ...data, image: data.image || data.image_url });
+      setServices((prev) => prev.map((service) => (service.id === id ? savedService : service)));
+      return savedService;
+    }
+
     setServices((prev) => {
       const updated = prev.map((s) => (s.id === id ? { ...s, ...serviceData } : s));
       localStorage.setItem('samath_services', JSON.stringify(updated));
@@ -481,6 +542,14 @@ export const StoreProvider = ({ children }) => {
   };
 
   const deleteService = async (id) => {
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.from('services').delete().eq('id', id).select('id').single();
+      if (error) {
+        console.error('Supabase service delete failed:', error);
+        throw error;
+      }
+    }
+
     setServices((prev) => {
       const updated = prev.filter((s) => s.id !== id);
       localStorage.setItem('samath_services', JSON.stringify(updated));
@@ -533,21 +602,29 @@ export const StoreProvider = ({ children }) => {
 
   // Customer Enquiries
   const submitEnquiry = async (enquiryData) => {
+    if (isSupabaseConfigured && supabase) {
+      try {
+        const { error } = await supabase
+          .from('enquiries')
+          .insert([enquiryData]);
+        if (error) throw error;
+        return {
+          ...enquiryData,
+          status: 'new',
+          created_at: new Date().toISOString(),
+        };
+      } catch (error) {
+        console.error('Supabase enquiry submit failed:', error);
+        throw error;
+      }
+    }
+
     const newEnq = {
       id: `enq-${Date.now()}`,
       status: 'new',
       created_at: new Date().toISOString(),
       ...enquiryData,
     };
-
-    if (isSupabaseConfigured && supabase) {
-      try {
-        await supabase.from('enquiries').insert([newEnq]);
-      } catch (err) {
-        console.error('Supabase enquiry submit error:', err);
-      }
-    }
-
     setEnquiries((prev) => {
       const updated = [newEnq, ...prev];
       localStorage.setItem('samath_enquiries', JSON.stringify(updated));
@@ -556,7 +633,22 @@ export const StoreProvider = ({ children }) => {
     return newEnq;
   };
 
-  const updateEnquiryStatus = (id, status) => {
+  const updateEnquiryStatus = async (id, status) => {
+    if (isSupabaseConfigured && supabase) {
+      const { data, error } = await supabase
+        .from('enquiries')
+        .update({ status })
+        .eq('id', id)
+        .select()
+        .single();
+      if (error) {
+        console.error('Supabase enquiry update failed:', error);
+        throw error;
+      }
+      setEnquiries((prev) => prev.map((enquiry) => (enquiry.id === id ? data : enquiry)));
+      return data;
+    }
+
     setEnquiries((prev) => {
       const updated = prev.map((e) => (e.id === id ? { ...e, status } : e));
       localStorage.setItem('samath_enquiries', JSON.stringify(updated));
@@ -564,7 +656,15 @@ export const StoreProvider = ({ children }) => {
     });
   };
 
-  const deleteEnquiry = (id) => {
+  const deleteEnquiry = async (id) => {
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.from('enquiries').delete().eq('id', id).select('id').single();
+      if (error) {
+        console.error('Supabase enquiry delete failed:', error);
+        throw error;
+      }
+    }
+
     setEnquiries((prev) => {
       const updated = prev.filter((e) => e.id !== id);
       localStorage.setItem('samath_enquiries', JSON.stringify(updated));

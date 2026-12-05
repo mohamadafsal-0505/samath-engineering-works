@@ -1,4 +1,4 @@
-# SAMATH ENGINEERING WORKS — Official Business Website
+# SAMATH SALON COSMETICS— Official Business Website
 
 > **Precision. Quality. Reliability.**  
 > *Your Trusted Partner for Professional Tools & Repair Solutions.*
@@ -17,7 +17,7 @@ A production-ready website for **SAMATH ENGINEERING WORKS**, engineered to match
 - **Tagline:** Precision. Quality. Reliability.
 - **Brand Positioning:** Your Trusted Partner for Professional Tools & Repair Solutions.
 - **Primary Phone / WhatsApp:** `+91 9047615098` (`9047615098`)
-- **Workshop Address:** SAMATH ENGINEERING WORKS - 621 704
+- **Workshop Address:** SAMATH SALON COSMETICS- 621 704
 - **Core Offerings:**
   - Retail Sales of Salon & Tailoring Equipment
   - Scissor Sharpening (Convex Edge, Thinning & Industrial Shears)
@@ -160,7 +160,7 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key-here
 VITE_WHATSAPP_NUMBER=919047615098
 VITE_BUSINESS_PHONE=9047615098
 VITE_BUSINESS_NAME=SAMATH ENGINEERING WORKS
-VITE_BUSINESS_LOCATION=SAMATH ENGINEERING WORKS - 621 704
+VITE_BUSINESS_LOCATION=SAMATH SALON COSMETICS- 621 704
 ```
 
 ### 4. Run Development Server

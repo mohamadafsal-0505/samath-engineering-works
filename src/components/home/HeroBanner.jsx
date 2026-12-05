@@ -101,7 +101,7 @@ export default function HeroBanner() {
               <div className="relative rounded-2xl overflow-hidden border border-[#F5B942]/30 shadow-2xl bg-black/80 aspect-[16/10] sm:aspect-[16/9]">
                 <img
                   src={currentBanner.image || '/reference-full.jpg'}
-                  alt="SAMATH Engineering Works Tools & Equipment Showcase"
+                  alt="SAMATH SALON COSMETICSTools & Equipment Showcase"
                   className="w-full h-full object-cover object-center transition duration-700"
                   onError={(e) => {
                     e.currentTarget.src = '/reference-full.jpg';

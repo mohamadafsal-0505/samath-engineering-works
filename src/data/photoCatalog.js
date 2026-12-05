@@ -71,7 +71,7 @@ export const PHOTO_CATALOG_PRODUCTS = PHOTO_ITEMS.map(
       category_id,
       category_name,
       short_description: 'Product photographed in the uploaded catalog. Contact us for price and specifications.',
-      description: 'Please contact SAMATH ENGINEERING WORKS for current availability and product details.',
+      description: 'Please contact SAMATH SALON COSMETICSfor current availability and product details.',
       image: `/catalog/photo-${photoNumber}.jpg`,
       price_text: 'Price on Enquiry',
       is_active: true,

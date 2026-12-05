@@ -124,7 +124,7 @@ SELECT
   catalog.name,
   catalog.slug,
   categories.id,
-  'Please contact SAMATH ENGINEERING WORKS for current availability and product details.',
+  'Please contact SAMATH SALON COSMETICSfor current availability and product details.',
   'Product photographed in the uploaded catalog. Contact us for price and specifications.',
   catalog.image_url,
   'Price on Enquiry',

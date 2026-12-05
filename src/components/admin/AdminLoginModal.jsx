@@ -55,7 +55,7 @@ export default function AdminLoginModal({ onClose }) {
                 Admin Authentication
               </h3>
               <span className="text-[10px] text-zinc-400">
-                SAMATH Engineering Works Management
+                SAMATH SALON COSMETICSManagement
               </span>
             </div>
           </div>

@@ -1,5 +1,5 @@
 -- ==============================================================================
--- SAMATH ENGINEERING WORKS - SUPABASE DATABASE SCHEMA
+-- SAMATH SALON COSMETICS- SUPABASE DATABASE SCHEMA
 -- Precision. Quality. Reliability.
 -- ==============================================================================
 
@@ -167,24 +167,31 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 -- Public READ access for active storefront items
 CREATE POLICY "Public categories read" ON public.categories FOR SELECT USING (is_active = TRUE OR public.is_admin());
 CREATE POLICY "Public products read" ON public.products FOR SELECT USING (is_active = TRUE OR public.is_admin());
-CREATE POLICY "Public services read" ON public.services FOR SELECT USING (is_active = TRUE OR public.is_admin());
+CREATE POLICY "Public services read" ON public.services FOR SELECT TO anon, authenticated USING (is_active = TRUE OR public.is_admin());
 CREATE POLICY "Public banners read" ON public.banners FOR SELECT USING (is_active = TRUE OR public.is_admin());
 CREATE POLICY "Public site_settings read" ON public.site_settings FOR SELECT USING (TRUE);
 
 -- Public INSERT access for customer contact & enquiries
-CREATE POLICY "Public create enquiries" ON public.enquiries FOR INSERT WITH CHECK (TRUE);
+CREATE POLICY "Public create enquiries" ON public.enquiries FOR INSERT TO anon WITH CHECK (TRUE);
 CREATE POLICY "Public create wholesale" ON public.wholesale_enquiries FOR INSERT WITH CHECK (TRUE);
 
 -- Admin FULL ACCESS
 CREATE POLICY "Admin categories all" ON public.categories FOR ALL USING (public.is_admin());
 CREATE POLICY "Admin products all" ON public.products FOR ALL USING (public.is_admin());
-CREATE POLICY "Admin services all" ON public.services FOR ALL USING (public.is_admin());
-CREATE POLICY "Admin enquiries all" ON public.enquiries FOR ALL USING (public.is_admin());
+CREATE POLICY "Admin services all" ON public.services FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
+CREATE POLICY "Admin enquiries all" ON public.enquiries FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 CREATE POLICY "Admin wholesale all" ON public.wholesale_enquiries FOR ALL USING (public.is_admin());
 CREATE POLICY "Admin banners all" ON public.banners FOR ALL USING (public.is_admin());
 CREATE POLICY "Admin site_settings all" ON public.site_settings FOR ALL USING (public.is_admin());
 CREATE POLICY "Admin profiles read" ON public.profiles FOR SELECT USING (auth.uid() = id OR public.is_admin());
 CREATE POLICY "Admin profiles update" ON public.profiles FOR UPDATE USING (auth.uid() = id OR public.is_admin());
+
+-- Explicit Data API privileges; RLS policies above still control rows.
+GRANT SELECT ON TABLE public.services TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.services TO authenticated;
+GRANT INSERT (customer_name, phone, email, enquiry_type, product_id, service_id, message)
+  ON TABLE public.enquiries TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.enquiries TO authenticated;
 
 -- ------------------------------------------------------------------------------
 -- STORAGE BUCKET CONFIGURATION (for product & banner uploads)
@@ -208,7 +215,7 @@ INSERT INTO public.site_settings (key, value, description) VALUES
 ('positioning', 'Your Trusted Partner for Professional Tools & Repair Solutions.', 'Brand Positioning'),
 ('whatsapp_number', '919047615098', 'WhatsApp phone number with country code'),
 ('display_phone', '9047615098', 'Display phone number'),
-('address', 'SAMATH ENGINEERING WORKS - 621 704', 'Business address/pincode'),
+('address', 'SAMATH SALON COSMETICS- 621 704', 'Business address/pincode'),
 ('email', 'enquiry@samathengineering.com', 'Official enquiry email address')
 ON CONFLICT (key) DO NOTHING;
 

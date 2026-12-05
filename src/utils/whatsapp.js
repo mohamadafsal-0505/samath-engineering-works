@@ -2,7 +2,7 @@
 export const WHATSAPP_NUMBER = '919047615098';
 export const DISPLAY_PHONE = '9047615098';
 export const BUSINESS_NAME = 'SAMATH ENGINEERING WORKS';
-export const BUSINESS_LOCATION = 'SAMATH ENGINEERING WORKS - 621 704';
+export const BUSINESS_LOCATION = 'SAMATH SALON COSMETICS- 621 704';
 
 /**
  * Generate a direct WhatsApp click-to-chat URL with properly encoded message

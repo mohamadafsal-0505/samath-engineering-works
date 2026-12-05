@@ -15,6 +15,7 @@ export default function ContactSection() {
 
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,6 +25,7 @@ export default function ContactSection() {
     }
 
     setLoading(true);
+    setSubmitError('');
 
     try {
       await submitEnquiry({
@@ -44,7 +46,8 @@ Message: ${formData.message || 'I would like to enquire about your repair servic
         openWhatsApp(getWhatsAppLink(waMsg));
       }, 300);
     } catch (err) {
-      console.error(err);
+      console.error('Could not save the customer enquiry:', err);
+      setSubmitError('We could not save your enquiry. Please contact us directly by phone or WhatsApp.');
     } finally {
       setLoading(false);
     }
@@ -197,6 +200,11 @@ Message: ${formData.message || 'I would like to enquire about your repair servic
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                {submitError && (
+                  <p role="alert" className="rounded-lg border border-red-500/40 bg-red-950/40 px-3 py-2 text-xs text-red-200">
+                    {submitError}
+                  </p>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs text-zinc-400 mb-1">Your Name *</label>

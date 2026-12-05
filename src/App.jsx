@@ -36,7 +36,7 @@ export default function App() {
         {/* 5. Services Section (Scissor Sharpening, Mixer Repair, Gas Stove Repair, Quality Service) */}
         <ServicesSection />
 
-        {/* 6. Why Choose SAMATH ENGINEERING WORKS & WhatsApp QR Banner */}
+        {/* 6. Why Choose SAMATH SALON COSMETICS& WhatsApp QR Banner */}
         <WhyChooseUs />
 
         <section

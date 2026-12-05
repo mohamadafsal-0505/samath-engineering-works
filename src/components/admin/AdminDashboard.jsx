@@ -85,6 +85,7 @@ export default function AdminDashboard({ onClose }) {
   // State for Service Modal
   const [serviceFormOpen, setServiceFormOpen] = useState(false);
   const [editingService, setEditingService] = useState(null);
+  const [serviceSaveError, setServiceSaveError] = useState('');
   const [serviceFormData, setServiceFormData] = useState({
     title: '',
     short_description: '',
@@ -94,6 +95,7 @@ export default function AdminDashboard({ onClose }) {
   });
   const [savingBannerId, setSavingBannerId] = useState(null);
   const [bannerSaveError, setBannerSaveError] = useState('');
+  const [enquiryActionError, setEnquiryActionError] = useState('');
 
   if (!isAdminDashboardOpen) return null;
 
@@ -232,6 +234,7 @@ export default function AdminDashboard({ onClose }) {
   // Handlers for Services
   const handleEditService = (srv) => {
     setEditingService(srv);
+    setServiceSaveError('');
     setServiceFormData({
       title: srv.title,
       short_description: srv.short_description,
@@ -244,12 +247,26 @@ export default function AdminDashboard({ onClose }) {
 
   const handleSaveService = async (e) => {
     e.preventDefault();
-    if (editingService) {
-      await updateService(editingService.id, serviceFormData);
-    } else {
-      await addService(serviceFormData);
+    setServiceSaveError('');
+    try {
+      if (editingService) {
+        await updateService(editingService.id, serviceFormData);
+      } else {
+        await addService(serviceFormData);
+      }
+      setServiceFormOpen(false);
+    } catch (error) {
+      setServiceSaveError(error?.message || 'Could not save the service. Please try again.');
     }
-    setServiceFormOpen(false);
+  };
+
+  const handleDeleteEnquiry = async (id) => {
+    setEnquiryActionError('');
+    try {
+      await deleteEnquiry(id);
+    } catch (error) {
+      setEnquiryActionError(error?.message || 'Could not delete the enquiry. Please try again.');
+    }
   };
 
   return (
@@ -428,7 +445,7 @@ export default function AdminDashboard({ onClose }) {
             </h1>
             <span className="text-xs text-zinc-500">|</span>
             <span className="text-xs text-zinc-400">
-              SAMATH ENGINEERING WORKS Management Dashboard
+              SAMATH SALON COSMETICSManagement Dashboard
             </span>
           </div>
 
@@ -858,6 +875,11 @@ export default function AdminDashboard({ onClose }) {
           {/* TAB 6: ENQUIRIES */}
           {activeAdminTab === 'enquiries' && (
             <div className="space-y-4">
+              {enquiryActionError && (
+                <p role="alert" className="rounded-lg border border-red-500/40 bg-red-950/40 px-3 py-2 text-xs text-red-200">
+                  {enquiryActionError}
+                </p>
+              )}
               <div>
                 <h3 className="text-base font-bold text-white mb-3 flex items-center space-x-2">
                   <Inbox className="w-4 h-4 text-[#F5B942]" />
@@ -897,7 +919,7 @@ export default function AdminDashboard({ onClose }) {
                             <span>Reply</span>
                           </button>
                           <button
-                            onClick={() => deleteEnquiry(enq.id)}
+                            onClick={() => handleDeleteEnquiry(enq.id)}
                             className="p-1.5 rounded-lg bg-zinc-800 hover:bg-red-900 text-zinc-400 hover:text-red-300"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1210,6 +1232,11 @@ export default function AdminDashboard({ onClose }) {
           <div className="relative w-full max-w-md bg-[#121214] border border-[#F5B942]/60 rounded-2xl overflow-hidden shadow-2xl p-6">
             <h3 className="text-base font-bold text-white mb-4">Edit Service</h3>
             <form onSubmit={handleSaveService} className="space-y-4 text-xs">
+              {serviceSaveError && (
+                <p role="alert" className="rounded-lg border border-red-500/40 bg-red-950/40 px-3 py-2 text-red-200">
+                  {serviceSaveError}
+                </p>
+              )}
               <div>
                 <label className="block text-zinc-400 mb-1">Service Title *</label>
                 <input
