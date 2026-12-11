@@ -26,7 +26,7 @@ export default function Footer() {
           {/* Brand Col */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center space-x-3">
-              <img src="/logo-icon.svg" alt="SAMATH Logo" className="w-10 h-10 object-contain" />
+              <img src="/samath-logo.png" alt="SAMATH Logo" className="w-12 h-12 object-contain rounded-lg shrink-0" />
               <div>
                 <span className="text-lg font-black tracking-widest text-gold-gradient font-serif block leading-none">
                   SAMATH SALON COSMETICS &

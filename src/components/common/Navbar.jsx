@@ -43,31 +43,31 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-[#080808]/95 backdrop-blur-md border-b border-[#222222]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           
           {/* Logo */}
           <div
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center space-x-3 cursor-pointer group select-none"
+            className="flex min-w-0 items-center space-x-2 sm:space-x-3 cursor-pointer group select-none"
           >
-            {/* Gear & Scissors Icon */}
-            <div className="relative w-12 h-12 flex items-center justify-center">
+            {/* Brand emblem */}
+            <div className="relative w-10 h-10 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-lg overflow-hidden bg-black">
               <img
-                src="/logo-icon.svg"
+                src="/samath-logo.png"
                 alt="SAMATH Logo"
-                className="w-12 h-12 object-contain transition-transform duration-300 group-hover:rotate-12"
+                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
 
             {/* Brand Typography */}
-            <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-black tracking-widest text-gold-gradient font-serif leading-none">
+            <div className="flex min-w-0 flex-col">
+              <span className="max-w-[120px] sm:max-w-[190px] lg:max-w-none truncate text-sm sm:text-xl lg:text-2xl font-black tracking-[0.08em] sm:tracking-widest text-gold-gradient font-serif leading-none">
                 SAMATH SALON COSMETICS &
               </span>
-              <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-[#F5B942] uppercase leading-tight mt-0.5">
+              <span className="max-w-[120px] sm:max-w-[190px] lg:max-w-none truncate text-[8px] sm:text-[10px] lg:text-xs font-bold tracking-[0.12em] sm:tracking-[0.2em] text-[#F5B942] uppercase leading-tight mt-0.5">
                 ENGINEERING WORKS
               </span>
-              <span className="text-[9px] sm:text-[10px] font-serif italic text-zinc-400 tracking-wider">
+              <span className="hidden sm:block text-[9px] sm:text-[10px] font-serif italic text-zinc-400 tracking-wider">
                 Precision. Quality. Reliability.
               </span>
             </div>
