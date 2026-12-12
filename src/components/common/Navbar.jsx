@@ -19,6 +19,7 @@ export default function Navbar() {
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
 
   const { categories, services, setSelectedCategory } = useStore();
+  const visibleCategories = categories.filter((category) => category.slug !== 'more-products');
 
   const handleCategoryClick = (catId) => {
     setSelectedCategory(catId);
@@ -41,7 +42,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#080808]/95 backdrop-blur-md border-b border-[#222222]">
+    <header className="sticky top-0 z-40 bg-[#0B0B0B]/95 backdrop-blur-md border-b border-[#E8C97A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           
@@ -64,7 +65,7 @@ export default function Navbar() {
               <span className="max-w-[120px] sm:max-w-[190px] lg:max-w-none truncate text-sm sm:text-xl lg:text-2xl font-black tracking-[0.08em] sm:tracking-widest text-gold-gradient font-serif leading-none">
                 SAMATH SALON COSMETICS &
               </span>
-              <span className="max-w-[120px] sm:max-w-[190px] lg:max-w-none truncate text-[8px] sm:text-[10px] lg:text-xs font-bold tracking-[0.12em] sm:tracking-[0.2em] text-[#F5B942] uppercase leading-tight mt-0.5">
+              <span className="max-w-[120px] sm:max-w-[190px] lg:max-w-none truncate text-[8px] sm:text-[10px] lg:text-xs font-bold tracking-[0.12em] sm:tracking-[0.2em] text-[#E8C97A] uppercase leading-tight mt-0.5">
                 ENGINEERING WORKS
               </span>
               <span className="hidden sm:block text-[9px] sm:text-[10px] font-serif italic text-zinc-400 tracking-wider">
@@ -92,29 +93,29 @@ export default function Navbar() {
             >
               <button
                 onClick={() => scrollToSection('products')}
-                className="flex items-center space-x-1 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-[#F5B942] transition-colors"
+                className="flex items-center space-x-1 px-3 py-2 text-xs font-medium text-white hover:text-[#E8C97A] transition-colors"
               >
                 <span>Products</span>
-                <ChevronDown className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#F5B942]" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#E8C97A] group-hover:text-[#E8C97A]" />
               </button>
 
               {productsDropdownOpen && (
-                <div className="absolute top-full left-0 w-64 bg-[#121214] border border-[#F5B942]/30 rounded-xl shadow-2xl p-2 py-3 z-50 backdrop-blur-md animate-in fade-in slide-in-from-top-1 duration-150">
+                <div className="absolute top-full left-0 w-64 bg-[#0B0B0B] border border-[#E8C97A] rounded-xl shadow-2xl p-2 py-3 z-50 backdrop-blur-md animate-in fade-in slide-in-from-top-1 duration-150">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 px-3 pb-2 border-b border-zinc-800">
                     Product Categories
                   </div>
                   <div className="mt-1 space-y-0.5 max-h-72 overflow-y-auto">
                     <button
                       onClick={() => handleCategoryClick('all')}
-                      className="w-full text-left px-3 py-1.5 text-xs rounded-lg text-zinc-200 hover:bg-[#F5B942]/15 hover:text-[#F5B942] transition-colors"
+                      className="w-full text-left px-3 py-1.5 text-xs rounded-lg text-white hover:bg-[#E8C97A]/15 hover:text-[#E8C97A] transition-colors"
                     >
                       All Products
                     </button>
-                    {categories.map((cat) => (
+                    {visibleCategories.map((cat) => (
                       <button
                         key={cat.id}
                         onClick={() => handleCategoryClick(cat.id)}
-                        className="w-full text-left px-3 py-1.5 text-xs rounded-lg text-zinc-200 hover:bg-[#F5B942]/15 hover:text-[#F5B942] transition-colors flex items-center justify-between"
+                        className="w-full text-left px-3 py-1.5 text-xs rounded-lg text-white hover:bg-[#E8C97A]/15 hover:text-[#E8C97A] transition-colors flex items-center justify-between"
                       >
                         <span>{cat.name}</span>
                       </button>
@@ -132,14 +133,14 @@ export default function Navbar() {
             >
               <button
                 onClick={() => scrollToSection('services')}
-                className="flex items-center space-x-1 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-[#F5B942] transition-colors"
+                className="flex items-center space-x-1 px-3 py-2 text-xs font-medium text-white hover:text-[#E8C97A] transition-colors"
               >
                 <span>Services</span>
-                <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#E8C97A]" />
               </button>
 
               {servicesDropdownOpen && (
-                <div className="absolute top-full left-0 w-64 bg-[#121214] border border-[#F5B942]/30 rounded-xl shadow-2xl p-2 py-3 z-50 backdrop-blur-md animate-in fade-in slide-in-from-top-1 duration-150">
+                <div className="absolute top-full left-0 w-64 bg-[#0B0B0B] border border-[#E8C97A] rounded-xl shadow-2xl p-2 py-3 z-50 backdrop-blur-md animate-in fade-in slide-in-from-top-1 duration-150">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 px-3 pb-2 border-b border-zinc-800">
                     Precision Repair &amp; Service
                   </div>
@@ -148,7 +149,7 @@ export default function Navbar() {
                       <button
                         key={srv.id}
                         onClick={() => scrollToSection('services')}
-                        className="w-full text-left px-3 py-1.5 text-xs rounded-lg text-zinc-200 hover:bg-[#F5B942]/15 hover:text-[#F5B942] transition-colors"
+                        className="w-full text-left px-3 py-1.5 text-xs rounded-lg text-white hover:bg-[#E8C97A]/15 hover:text-[#E8C97A] transition-colors"
                       >
                         {srv.title}
                       </button>
@@ -161,7 +162,7 @@ export default function Navbar() {
             {/* About Us */}
             <button
               onClick={() => scrollToSection('why-choose-us')}
-              className="px-3 py-2 text-xs font-medium text-zinc-200 hover:text-[#F5B942] transition-colors"
+              className="px-3 py-2 text-xs font-medium text-white hover:text-[#E8C97A] transition-colors"
             >
               About Us
             </button>
@@ -169,7 +170,7 @@ export default function Navbar() {
             {/* Contact */}
             <button
               onClick={() => scrollToSection('contact')}
-              className="px-3 py-2 text-xs font-medium text-zinc-200 hover:text-[#F5B942] transition-colors"
+              className="px-3 py-2 text-xs font-medium text-white hover:text-[#E8C97A] transition-colors"
             >
               Contact
             </button>
@@ -195,7 +196,7 @@ export default function Navbar() {
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 border border-zinc-800"
+              className="p-2 rounded-lg text-[#E8C97A] hover:text-white hover:bg-[#0B0B0B] border border-[#E8C97A]"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -205,13 +206,13 @@ export default function Navbar() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0d0d10] border-b border-[#2a2a30] px-4 pt-3 pb-6 space-y-3">
+        <div className="lg:hidden bg-[#0B0B0B] border-b border-[#E8C97A] px-4 pt-3 pb-6 space-y-3">
           <button
             onClick={() => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
               setMobileMenuOpen(false);
             }}
-            className="flex items-center space-x-3 w-full px-3 py-2.5 rounded-lg bg-[#F5B942]/15 text-[#F5B942] font-semibold text-sm"
+            className="flex items-center space-x-3 w-full px-3 py-2.5 rounded-lg bg-[#FFD970] text-black font-semibold text-sm"
           >
             <Home className="w-4 h-4" />
             <span>Home</span>
@@ -219,33 +220,33 @@ export default function Navbar() {
 
           <button
             onClick={() => scrollToSection('products')}
-            className="flex items-center space-x-3 w-full px-3 py-2 text-zinc-300 hover:text-[#F5B942] text-sm"
+            className="flex items-center space-x-3 w-full px-3 py-2 text-white hover:text-[#E8C97A] text-sm"
           >
-            <Scissors className="w-4 h-4 text-[#F5B942]" />
+            <Scissors className="w-4 h-4 text-[#E8C97A]" />
             <span>Products</span>
           </button>
 
           <button
             onClick={() => scrollToSection('services')}
-            className="flex items-center space-x-3 w-full px-3 py-2 text-zinc-300 hover:text-[#F5B942] text-sm"
+            className="flex items-center space-x-3 w-full px-3 py-2 text-white hover:text-[#E8C97A] text-sm"
           >
-            <Wrench className="w-4 h-4 text-[#F5B942]" />
+            <Wrench className="w-4 h-4 text-[#E8C97A]" />
             <span>Services</span>
           </button>
 
           <button
             onClick={() => scrollToSection('why-choose-us')}
-            className="flex items-center space-x-3 w-full px-3 py-2 text-zinc-300 hover:text-[#F5B942] text-sm"
+            className="flex items-center space-x-3 w-full px-3 py-2 text-white hover:text-[#E8C97A] text-sm"
           >
-            <Info className="w-4 h-4 text-[#F5B942]" />
+            <Info className="w-4 h-4 text-[#E8C97A]" />
             <span>Why Choose Us</span>
           </button>
 
           <button
             onClick={() => scrollToSection('contact')}
-            className="flex items-center space-x-3 w-full px-3 py-2 text-zinc-300 hover:text-[#F5B942] text-sm"
+            className="flex items-center space-x-3 w-full px-3 py-2 text-white hover:text-[#E8C97A] text-sm"
           >
-            <PhoneCall className="w-4 h-4 text-[#F5B942]" />
+            <PhoneCall className="w-4 h-4 text-[#E8C97A]" />
             <span>Contact Information</span>
           </button>
 

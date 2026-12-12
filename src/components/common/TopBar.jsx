@@ -47,46 +47,46 @@ export default function TopBar() {
   };
 
   return (
-    <div className="bg-[#050505] text-[#D0D0D0] text-xs border-b border-[#222222] py-2 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#0B0B0B] text-white text-xs border-b border-[#E8C97A] py-2 px-4 sm:px-6 lg:px-8">
       <div id="google_translate_element" className="hidden" />
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
         {/* Left: Contact & Location */}
         <div className="flex min-w-0 items-center space-x-2 sm:space-x-4">
           <a
             href="tel:9047615098"
-            className="flex items-center space-x-1.5 hover:text-[#F5B942] transition-colors"
+            className="flex items-center space-x-1.5 hover:text-[#E8C97A] transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-[#F5B942]" />
+            <Phone className="w-3.5 h-3.5 text-[#E8C97A]" />
             <span className="font-semibold text-white tracking-wide">9047615098</span>
           </a>
 
-          <span className="hidden xs:block text-zinc-600">|</span>
+          <span className="hidden xs:block text-white">|</span>
 
-          <div className="hidden sm:flex items-center space-x-1.5 text-zinc-300">
-            <MapPin className="w-3.5 h-3.5 text-[#F5B942]" />
-            <span className="font-medium tracking-wide"><a href="https://maps.app.goo.gl/431dZuzW1LLNnAJk8" target="_blank" rel="noopener noreferrer" className="hover:text-[#F5B942]">Kailashanadhar koil - South side - 621 704</a></span>
+          <div className="hidden sm:flex items-center space-x-1.5 text-white">
+            <MapPin className="w-3.5 h-3.5 text-[#E8C97A]" />
+            <span className="font-medium tracking-wide"><a href="https://maps.app.goo.gl/431dZuzW1LLNnAJk8" target="_blank" rel="noopener noreferrer" className="hover:text-[#E8C97A]">Kailashanadhar koil - South side - 621 704</a></span>
           </div>
         </div>
 
         {/* Center/Right: Brand Tagline */}
-        <div className="hidden md:flex items-center text-xs font-serif italic text-[#F5B942]/90 tracking-wide">
+        <div className="hidden md:flex items-center text-xs font-serif italic text-[#E8C97A] tracking-wide">
           Your Trusted Partner for Professional Tools &amp; Repair Solutions
         </div>
 
         {/* Rightmost: Language */}
         <div className="flex items-center space-x-2">
           <div
-            className="flex items-center rounded-full border border-[#444444] bg-black/40 p-0.5"
+            className="flex items-center rounded-full border border-[#E8C97A] bg-[#0B0B0B] p-0.5"
             aria-label="Choose website language"
           >
-            <Languages className="w-3.5 h-3.5 mx-1.5 text-[#F5B942]" aria-hidden="true" />
+            <Languages className="w-3.5 h-3.5 mx-1.5 text-[#E8C97A]" aria-hidden="true" />
             <button
               type="button"
               onClick={() => changeLanguage('en')}
               className={`px-2 py-0.5 rounded-full transition-all ${
                 language === 'en'
-                  ? 'bg-[#F5B942] text-black font-bold'
-                  : 'text-zinc-300 hover:text-[#F5B942]'
+                  ? 'bg-[#FFD970] text-black font-bold'
+                  : 'text-white hover:text-[#E8C97A]'
               }`}
               aria-pressed={language === 'en'}
             >
@@ -97,8 +97,8 @@ export default function TopBar() {
               onClick={() => changeLanguage('ta')}
               className={`px-2 py-0.5 rounded-full transition-all ${
                 language === 'ta'
-                  ? 'bg-[#F5B942] text-black font-bold'
-                  : 'text-zinc-300 hover:text-[#F5B942]'
+                  ? 'bg-[#FFD970] text-black font-bold'
+                  : 'text-white hover:text-[#E8C97A]'
               }`}
               aria-pressed={language === 'ta'}
             >

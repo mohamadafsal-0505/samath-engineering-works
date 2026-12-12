@@ -17,7 +17,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#050505] text-zinc-400 border-t border-[#1c1c20] text-xs">
+    <footer className="bg-[#0B0B0B] text-white border-t border-[#E8C97A] text-xs">
       
       {/* Upper Footer Links */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -31,13 +31,13 @@ export default function Footer() {
                 <span className="text-lg font-black tracking-widest text-gold-gradient font-serif block leading-none">
                   SAMATH SALON COSMETICS &
                 </span>
-                <span className="text-[10px] font-bold tracking-[0.2em] text-[#F5B942] uppercase block mt-0.5">
+                <span className="text-[10px] font-bold tracking-[0.2em] text-[#E8C97A] uppercase block mt-0.5">
                   ENGINEERING WORKS
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
+            <p className="text-xs text-white leading-relaxed max-w-sm">
               Your Trusted Partner for Professional Tools &amp; Repair Solutions. Precision scissor sharpening, salon equipment, mixer grinder rewinding, and safe gas stove servicing.
             </p>
 
@@ -54,32 +54,32 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs uppercase tracking-wider font-bold text-white border-b border-zinc-800 pb-1.5">
+            <h4 className="text-xs uppercase tracking-wider font-bold text-white border-b border-[#E8C97A] pb-1.5">
               Quick Links
             </h4>
             <ul className="space-y-2">
               <li>
-                <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-[#F5B942] transition-colors">
+                <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="text-[#E8C97A] hover:text-white transition-colors">
                   Home
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('products')} className="hover:text-[#F5B942] transition-colors">
+                <button onClick={() => scrollTo('products')} className="text-[#E8C97A] hover:text-white transition-colors">
                   Product Catalogue
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('services')} className="hover:text-[#F5B942] transition-colors">
+                <button onClick={() => scrollTo('services')} className="text-[#E8C97A] hover:text-white transition-colors">
                   Repair Services
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('why-choose-us')} className="hover:text-[#F5B942] transition-colors">
+                <button onClick={() => scrollTo('why-choose-us')} className="text-[#E8C97A] hover:text-white transition-colors">
                   Why Choose Us
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('contact')} className="hover:text-[#F5B942] transition-colors">
+                <button onClick={() => scrollTo('contact')} className="text-[#E8C97A] hover:text-white transition-colors">
                   Contact &amp; Location
                 </button>
               </li>
@@ -88,7 +88,7 @@ export default function Footer() {
 
           {/* Categories Col */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase tracking-wider font-bold text-white border-b border-zinc-800 pb-1.5">
+            <h4 className="text-xs uppercase tracking-wider font-bold text-white border-b border-[#E8C97A] pb-1.5">
               Categories
             </h4>
             <ul className="space-y-2">
@@ -96,7 +96,7 @@ export default function Footer() {
                 <li key={cat.id}>
                   <button
                     onClick={() => handleCategoryClick(cat.id)}
-                    className="hover:text-[#F5B942] transition-colors text-left"
+                    className="text-[#E8C97A] hover:text-white transition-colors text-left"
                   >
                     {cat.name}
                   </button>
@@ -107,23 +107,23 @@ export default function Footer() {
 
           {/* Contact Details */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase tracking-wider font-bold text-white border-b border-zinc-800 pb-1.5">
+            <h4 className="text-xs uppercase tracking-wider font-bold text-white border-b border-[#E8C97A] pb-1.5">
               Store Location
             </h4>
             <div className="space-y-2.5 text-xs">
               <div className="flex items-start space-x-2">
-                <MapPin className="w-4 h-4 text-[#F5B942] shrink-0 mt-0.5" />
-                <span className="text-zinc-300">
+                <MapPin className="w-4 h-4 text-[#E8C97A] shrink-0 mt-0.5" />
+                <span className="text-white">
                   {BUSINESS_NAME} Kailashanadhar Koil - South Side - 621 704
                 </span>
               </div>
               <div className="flex items-start space-x-2">
-                <Phone className="w-4 h-4 text-[#F5B942] shrink-0 mt-0.5" />
-                <span className="text-zinc-300 font-mono">
+                <Phone className="w-4 h-4 text-[#E8C97A] shrink-0 mt-0.5" />
+                <span className="text-white font-mono">
                   +91 {DISPLAY_PHONE}
                 </span>
               </div>
-              <p className="text-zinc-500 pt-1 text-[11px]">
+              <p className="text-white pt-1 text-[11px]">
                 Authorized sharpening center for salon tools, tailors, and repair workshops.
               </p>
             </div>
@@ -133,28 +133,28 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar matching screenshot exactly! */}
-      <div className="border-t border-[#1c1c20] bg-black py-4 px-4 sm:px-6 lg:px-8">
+      <div className="border-t border-[#E8C97A] bg-[#0B0B0B] py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           
           {/* Left: Brand Name in Gold */}
-          <div className="font-extrabold tracking-wider text-[#F5B942] font-serif uppercase">
+          <div className="font-extrabold tracking-wider text-[#E8C97A] font-serif uppercase">
             SAMATH ENGINEERING WORKS
           </div>
 
           {/* Center: Copyright matching screenshot */}
-          <div className="text-zinc-400 text-center text-[11px]">
+          <div className="text-white text-center text-[11px]">
             © 2025 SAMATH ENGINEERING WORKS. All Rights Reserved.
           </div>
 
           {/* Right: Follow Us with Social Icons matching screenshot */}
-          <div className="flex items-center space-x-3 text-zinc-300">
-            <span className="text-zinc-400 text-[11px] font-medium">Follow Us:</span>
+          <div className="flex items-center space-x-3 text-white">
+            <span className="text-white text-[11px] font-medium">Follow Us:</span>
             
             <a
               href="https://www.facebook.com/share/1JycfWwmk7/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#F5B942] transition-colors"
+              className="text-[#E8C97A] hover:text-white transition-colors"
               aria-label="Facebook"
             >
               <Facebook className="w-4 h-4" />
@@ -164,7 +164,7 @@ export default function Footer() {
               href="https://www.instagram.com/samathsaloncosmetics/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#F5B942] transition-colors"
+              className="text-[#E8C97A] hover:text-white transition-colors"
               aria-label="Instagram"
             >
               <Instagram className="w-4 h-4" />

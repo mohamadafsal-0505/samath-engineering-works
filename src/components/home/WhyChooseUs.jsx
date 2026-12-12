@@ -5,22 +5,22 @@ import { openWhatsApp, getWhatsAppLink, DISPLAY_PHONE } from '../../utils/whatsa
 export default function WhyChooseUs() {
   const features = [
     {
-      icon: <Gem className="w-8 h-8 text-[#F5B942]" />,
+      icon: <Gem className="w-8 h-8 text-black" />,
       title: 'Premium Quality Products',
       subtitle: 'Forged materials & precision craft',
     },
     {
-      icon: <Cog className="w-8 h-8 text-[#F5B942]" />,
+      icon: <Cog className="w-8 h-8 text-black" />,
       title: 'Expert Repair Services',
       subtitle: 'Decades of industrial experience',
     },
     {
-      icon: <Handshake className="w-8 h-8 text-[#F5B942]" />,
+      icon: <Handshake className="w-8 h-8 text-black" />,
       title: 'Competitive Enquiry Prices',
       subtitle: 'Fair, enquiry-based pricing',
     },
     {
-      icon: <Headphones className="w-8 h-8 text-[#F5B942]" />,
+      icon: <Headphones className="w-8 h-8 text-black" />,
       title: 'Friendly Support',
       subtitle: 'Instant WhatsApp assistance',
     },
@@ -31,14 +31,14 @@ export default function WhyChooseUs() {
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(waLink)}&color=000000&bgcolor=FFFFFF`;
 
   return (
-    <section id="why-choose-us" className="py-14 bg-[#080808] border-b border-[#1c1c20]">
+    <section id="why-choose-us" className="py-14 bg-[#FFF8E7] border-b border-[#E8C97A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading matching screenshot */}
         <div className="text-center mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-wide text-gold-gradient font-serif inline-block relative pb-2">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-wide text-[#1A1A1A] font-serif inline-block relative pb-2">
             Why Choose SAMATH ENGINEERING WORKS?
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-28 h-0.5 bg-gradient-to-r from-transparent via-[#F5B942] to-transparent" />
+            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-28 h-0.5 bg-gradient-to-r from-transparent via-[#E8C97A] to-transparent" />
           </h2>
         </div>
 
@@ -46,20 +46,20 @@ export default function WhyChooseUs() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           
           {/* Left / Middle: 4 Horizontal Features */}
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 sm:p-6 rounded-2xl bg-[#121214] border border-[#F5B942]/30 shadow-lg">
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 sm:p-6 rounded-2xl bg-white border border-[#E8C97A] shadow-lg">
             {features.map((item, idx) => (
               <div
                 key={idx}
                 className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-2.5 p-2 group"
               >
-                <div className="p-2.5 rounded-xl bg-black/60 border border-amber-500/20 group-hover:border-[#F5B942] transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-[#E8C97A] border border-[#E8C97A] group-hover:border-[#E8C97A] transition-all duration-300">
                   {item.icon}
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white group-hover:text-[#F5B942] transition-colors leading-snug">
+                  <h3 className="text-sm font-bold text-[#1A1A1A] group-hover:text-[#E8C97A] transition-colors leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-[11px] text-zinc-400 mt-0.5 hidden sm:block">
+                  <p className="text-[11px] text-[#5A5A5A] mt-0.5 hidden sm:block">
                     {item.subtitle}
                   </p>
                 </div>

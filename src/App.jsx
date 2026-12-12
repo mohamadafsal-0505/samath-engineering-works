@@ -18,7 +18,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white flex flex-col font-sans selection:bg-[#F5B942] selection:text-black">
+    <div className="min-h-screen bg-[#FFF8E7] text-[#1A1A1A] flex flex-col font-sans selection:bg-[#E8C97A] selection:text-black">
       {/* 1. Top Information Bar */}
       <TopBar />
 
@@ -41,16 +41,16 @@ export default function App() {
 
         <section
           aria-label="Product photo information"
-          className="overflow-hidden border-y border-[#F5B942]/20 bg-[#121214]"
+          className="overflow-hidden border-y border-[#E8C97A] bg-[#FFF8E7]"
         >
           <div className="product-marquee flex w-max items-center py-3.5 sm:py-4">
             <div className="product-marquee__group">
-              <p className="whitespace-nowrap text-xs font-semibold tracking-wide text-[#F5B942] sm:text-sm">
+              <p className="whitespace-nowrap text-xs font-semibold tracking-wide text-[#1A1A1A] sm:text-sm">
                 All THE PRODUCTS ARE PHOTOGRAPHED AT OUR SHOP
               </p>
             </div>
             <div className="product-marquee__group" aria-hidden="true">
-              <p className="whitespace-nowrap text-xs font-semibold tracking-wide text-[#F5B942] sm:text-sm">
+              <p className="whitespace-nowrap text-xs font-semibold tracking-wide text-[#1A1A1A] sm:text-sm">
                 All THE PRODUCTS ARE PHOTOGRAPHED AT OUT SHOP
               </p>
             </div>
